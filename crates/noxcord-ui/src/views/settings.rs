@@ -29,16 +29,18 @@ pub fn view<'a>(
     let mut theme_row = row![].spacing(8);
     for t in ThemeName::ALL {
         let active = t == current_theme;
-        theme_row = theme_row.push(
+        let btn = if active {
             button(text(t.label()).size(13))
                 .padding([8, 14])
-                .style(if active {
-                    accent_button_style(palette)
-                } else {
-                    ghost_button_style(palette, false)
-                })
-                .on_press(UiMessage::SelectTheme(t)),
-        );
+                .style(accent_button_style(palette))
+                .on_press(UiMessage::SelectTheme(t))
+        } else {
+            button(text(t.label()).size(13))
+                .padding([8, 14])
+                .style(ghost_button_style(palette, false))
+                .on_press(UiMessage::SelectTheme(t))
+        };
+        theme_row = theme_row.push(btn);
     }
 
     let proxy_cb = checkbox("Включить прокси (HTTP / SOCKS5)", proxy_enabled)

@@ -1,7 +1,7 @@
 use crate::message::UiMessage;
 use crate::theme::{accent_button_style, card_style, ghost_button_style, input_style, NoxPalette};
 use iced::widget::{button, checkbox, column, container, row, text, text_input, Space};
-use iced::{Alignment, Element, Length};
+use iced::{Element, Length};
 
 pub fn view<'a>(
     palette: NoxPalette,
@@ -109,6 +109,5 @@ pub fn view<'a>(
         .center_x(Length::Fill)
         .center_y(Length::Fill)
         .style(crate::theme::panel_style(palette.rail_bg))
-        .align_y(Alignment::Center)
         .into()
 }
