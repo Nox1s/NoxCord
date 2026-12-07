@@ -1,0 +1,15 @@
+[package]
+name = "noxcord-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "noxcord"
+path = "src/main.rs"
+
+[dependencies]
+noxcord-storage.workspace = true
+noxcord-ui.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
