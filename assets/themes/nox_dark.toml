@@ -1,0 +1,12 @@
+name = "NoxDark"
+
+[colors]
+background = "#1E1F22"
+sidebar = "#2B2D31"
+chat_background = "#313338"
+input_background = "#383A40"
+accent = "#5865F2"
+text_primary = "#F2F3F5"
+text_secondary = "#949BA4"
+danger = "#DA373C"
+success = "#23A55A"

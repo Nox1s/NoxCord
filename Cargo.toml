@@ -1,0 +1,68 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/noxcord-model",
+    "crates/noxcord-storage",
+    "crates/noxcord-rest",
+    "crates/noxcord-gateway",
+    "crates/noxcord-voice",
+    "crates/noxcord-core",
+    "crates/noxcord-ui",
+    "crates/noxcord-app",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["Nox1s"]
+repository = "https://github.com/Nox1s/NoxCord"
+
+[workspace.dependencies]
+# Async & Concurrency
+tokio = { version = "1.41", features = ["full"] }
+futures-util = "0.3"
+async-trait = "0.1"
+dashmap = "6.1"
+indexmap = { version = "2.6", features = ["serde"] }
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+toml = "0.8"
+
+# Networking & Compression
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "socks", "gzip"] }
+tokio-tungstenite = { version = "0.24", features = ["rustls-tls-webpki-roots"] }
+tokio-socks = "0.5"
+flate2 = "1.0"
+url = "2.5"
+base64 = "0.22"
+
+# Security & Storage
+zeroize = { version = "1.8", features = ["derive"] }
+keyring = "3.6"
+directories = "5.0"
+
+# Utilities & Logging
+thiserror = "2.0"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+chrono = { version = "0.4", features = ["serde"] }
+rand = "0.8"
+
+# GUI
+iced = { version = "0.13", features = ["tokio", "tiny-skia", "image"] }
+
+# Dev / Testing
+wiremock = "0.6"
+tempfile = "3.13"
+
+# Internal workspace crates
+noxcord-model = { path = "crates/noxcord-model" }
+noxcord-storage = { path = "crates/noxcord-storage" }
+noxcord-rest = { path = "crates/noxcord-rest" }
+noxcord-gateway = { path = "crates/noxcord-gateway" }
+noxcord-voice = { path = "crates/noxcord-voice" }
+noxcord-core = { path = "crates/noxcord-core" }
+noxcord-ui = { path = "crates/noxcord-ui" }
