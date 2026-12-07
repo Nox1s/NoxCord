@@ -9,7 +9,6 @@ noxcord-model.workspace = true
 noxcord-storage.workspace = true
 noxcord-rest.workspace = true
 noxcord-gateway.workspace = true
-noxcord-voice.workspace = true
 tokio.workspace = true
 indexmap.workspace = true
 dashmap.workspace = true
