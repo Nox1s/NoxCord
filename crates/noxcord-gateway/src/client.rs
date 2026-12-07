@@ -70,7 +70,6 @@ impl SessionState {
 enum SessionOutcome {
     Reconnect { reset_session: bool },
     Shutdown,
-    Fatal(String),
 }
 
 pub struct GatewayClient {
@@ -115,11 +114,6 @@ impl GatewayClient {
             {
                 Ok(SessionOutcome::Shutdown) => {
                     let _ = tx.send(GatewayNotification::Status(GatewayStatus::Disconnected));
-                    return;
-                }
-                Ok(SessionOutcome::Fatal(reason)) => {
-                    let _ = tx.send(GatewayNotification::Status(GatewayStatus::Disconnected));
-                    let _ = tx.send(GatewayNotification::FatalError(reason));
                     return;
                 }
                 Ok(SessionOutcome::Reconnect { reset_session }) => {

@@ -1,7 +1,9 @@
 use crate::message::UiMessage;
 use crate::theme::{ghost_button_style, panel_style, NoxPalette};
-use iced::widget::{button, column, container, horizontal_rule, horizontal_space, row, scrollable, text};
-use iced::{Alignment, Element, Length};
+use iced::widget::{
+    button, column, container, horizontal_rule, horizontal_space, row, scrollable, text,
+};
+use iced::{Alignment, Element, Length, Padding};
 use noxcord_core::AppState;
 use noxcord_model::{ChannelType, GatewayStatus};
 
@@ -28,8 +30,14 @@ pub fn view<'a>(palette: NoxPalette, state: &'a AppState) -> Element<'a, UiMessa
                     ChannelType::GuildCategory => {
                         let cat_name = ch.display_name().to_uppercase();
                         list = list.push(
-                            container(text(cat_name).size(11).color(palette.text_muted))
-                                .padding([10, 6, 2, 6]),
+                            container(text(cat_name).size(11).color(palette.text_muted)).padding(
+                                Padding {
+                                    top: 10.0,
+                                    right: 6.0,
+                                    bottom: 2.0,
+                                    left: 6.0,
+                                },
+                            ),
                         );
                     }
                     kind if kind.is_text_like() => {

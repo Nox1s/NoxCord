@@ -1,5 +1,7 @@
 use crate::message::UiMessage;
-use crate::theme::{accent_button_style, card_style, ghost_button_style, input_style, panel_style, NoxPalette};
+use crate::theme::{
+    accent_button_style, card_style, ghost_button_style, input_style, panel_style, NoxPalette,
+};
 use iced::widget::{
     button, column, container, horizontal_rule, horizontal_space, row, scrollable, text,
     text_input, Space,
@@ -30,12 +32,14 @@ pub fn view<'a>(
         header_row = header_row.push(text(t).size(12).color(palette.text_muted));
     }
 
-    let members_toggle = button(text(if show_member_list {
-        "Скрыть участников"
-    } else {
-        "Участники"
-    })
-    .size(12))
+    let members_toggle = button(
+        text(if show_member_list {
+            "Скрыть участников"
+        } else {
+            "Участники"
+        })
+        .size(12),
+    )
     .padding([6, 10])
     .style(ghost_button_style(palette, show_member_list))
     .on_press(UiMessage::ToggleMemberList);
@@ -104,8 +108,8 @@ pub fn view<'a>(
                     palette.text_secondary
                 };
 
-                let mut msg_col = column![meta, text(&msg.content).size(14).color(body_color)]
-                    .spacing(3);
+                let mut msg_col =
+                    column![meta, text(&msg.content).size(14).color(body_color)].spacing(3);
 
                 for att in &msg.attachments {
                     msg_col = msg_col.push(
@@ -207,9 +211,5 @@ pub fn view<'a>(
 }
 
 fn format_short_time(iso: &str) -> String {
-    if iso.len() >= 16 {
-        iso[11..16].to_string()
-    } else {
-        iso.to_string()
-    }
+    iso.get(11..16).unwrap_or(iso).to_string()
 }
